@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -200,10 +199,12 @@
       position: relative;
       width: 100%;
       min-height: calc(100vh - var(--header-height));
+
       padding:
         clamp(72px, 7vw, 110px)
         clamp(28px, 8.5vw, 140px)
         clamp(64px, 7vw, 105px);
+
       background: transparent;
       animation: fadeInUp 0.55s ease both;
     }
@@ -244,11 +245,24 @@
       height: 3px;
       margin-top: 31px;
       margin-bottom: 54px;
+
       background: linear-gradient(
         90deg,
         var(--charlotte-gold),
         rgba(185, 151, 91, 0)
       );
+    }
+
+    /* FEATURED ALBUMS: TWO-COLUMN LAYOUT */
+
+    .featured-albums {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      gap: 2.3rem;
+      width: 100%;
+      max-width: 1120px;
+      margin-bottom: 26px;
     }
 
     /* GALLERY MASONRY */
@@ -332,14 +346,13 @@
       text-align: center;
     }
 
-    /* SHARED PHOTO DECK STYLE: ITW AND MS */
+    /* SHARED PHOTO DECK STYLE */
 
     .photo-album {
-      display: inline-block;
-      vertical-align: top;
-      break-inside: avoid;
+      display: block;
       width: 100%;
-      margin: 0 0 30px;
+      min-width: 0;
+      margin: 0;
       padding: 0;
       text-align: center;
       isolation: isolate;
@@ -356,6 +369,7 @@
       top: 50%;
       left: 50%;
       display: block;
+
       width: 57%;
       height: 82%;
 
@@ -412,7 +426,7 @@
         scale(0.98);
     }
 
-    /* CENTER ACTIVE PHOTOGRAPH */
+    /* CENTER PHOTOGRAPH */
 
     .deck-photo[data-slot="0"] {
       z-index: 5;
@@ -495,6 +509,7 @@
 
     .photo-arrow:hover {
       background-color: #f4ddb0;
+
       box-shadow: 0 10px 30px rgba(0, 20, 12, 0.45);
     }
 
@@ -522,7 +537,14 @@
     }
 
     .album-caption {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 54px;
+
       margin-top: 15px;
+      padding: 0 10px;
+
       color: #ffffff;
       font-size: 0.89rem;
       font-weight: 700;
@@ -538,6 +560,7 @@
       align-items: center;
       width: 100%;
       max-width: 1120px;
+
       gap: 16px 28px;
       margin-top: 46px;
       padding-top: 28px;
@@ -602,9 +625,10 @@
       }
     }
 
-    /* RESPONSIVE */
+    /* TABLET RESPONSIVE */
 
     @media (max-width: 900px) {
+
       .top-header {
         padding: 0 20px;
       }
@@ -630,6 +654,15 @@
         );
       }
 
+      .featured-albums {
+        grid-template-columns: 1fr;
+        max-width: 760px;
+        gap: 35px;
+        margin-right: auto;
+        margin-left: auto;
+        margin-bottom: 30px;
+      }
+
       .gallery-grid {
         column-count: 1;
         max-width: 760px;
@@ -643,9 +676,8 @@
       }
 
       .photo-album {
-        display: block;
         max-width: 560px;
-        margin: 0 auto 35px;
+        margin: 0 auto;
       }
 
       .photo-stage {
@@ -658,9 +690,13 @@
         margin-right: auto;
         margin-left: auto;
       }
+
     }
 
+    /* MOBILE RESPONSIVE */
+
     @media (max-width: 640px) {
+
       :root {
         --header-height: 60px;
       }
@@ -688,6 +724,11 @@
       .gold-rule {
         margin-top: 27px;
         margin-bottom: 32px;
+      }
+
+      .featured-albums {
+        gap: 25px;
+        margin-bottom: 25px;
       }
 
       .gallery-grid {
@@ -733,6 +774,7 @@
       }
 
       .album-caption {
+        min-height: 0;
         font-size: 0.81rem;
       }
 
@@ -745,9 +787,11 @@
         font-size: 0.78rem;
         text-align: center;
       }
+
     }
 
     @media (prefers-reduced-motion: reduce) {
+
       html {
         scroll-behavior: auto;
       }
@@ -759,7 +803,9 @@
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
       }
+
     }
+
   </style>
 </head>
 
@@ -780,18 +826,17 @@
         Irtiza Hasan
       </a>
 
-      <nav class="navbar hidden md:flex" aria-label="Main navigation">
+      <nav class="navbar hidden md:flex"
+           aria-label="Main navigation">
 
         <a href="/">Home</a>
         <a href="/education.html">Education</a>
         <a href="/publications.html">Publications</a>
         <a href="/service.html">Service</a>
 
-        <a
-          href="/gallery.html"
-          class="active"
-          aria-current="page"
-        >
+        <a href="/gallery.html"
+           class="active"
+           aria-current="page">
           Gallery
         </a>
 
@@ -851,10 +896,8 @@
 
     <div id="mobile-menu" class="hidden md:hidden">
 
-      <nav
-        class="mobile-menu-content"
-        aria-label="Mobile navigation"
-      >
+      <nav class="mobile-menu-content"
+           aria-label="Mobile navigation">
 
         <a href="/" class="mobile-link">Home</a>
 
@@ -870,11 +913,9 @@
           Service
         </a>
 
-        <a
-          href="/gallery.html"
-          class="mobile-link active"
-          aria-current="page"
-        >
+        <a href="/gallery.html"
+           class="mobile-link active"
+           aria-current="page">
           Gallery
         </a>
 
@@ -898,78 +939,68 @@
             Gallery<span>.</span>
           </h1>
 
-          <div class="gold-rule" aria-hidden="true"></div>
+          <div class="gold-rule"
+               aria-hidden="true">
+          </div>
 
-          <div class="gallery-grid">
+          <!-- FEATURED ALBUMS: SIDE BY SIDE -->
 
-            <!-- MS: FIVE-PHOTO DECK -->
+          <div class="featured-albums">
 
-            <figure
-              class="photo-album"
-              id="ms-album"
-              aria-label="MS photo collection"
-            >
+            <!-- MSEE COMMENCEMENT -->
+
+            <figure class="photo-album"
+                    id="ms-album"
+                    aria-label="MSEE Commencement photo collection">
 
               <div class="photo-stage">
 
-                <img
-                  class="deck-photo"
-                  src="/images/MS1.jpeg"
-                  alt="MS photograph 1"
-                  data-slot="0"
-                  loading="lazy"
-                  draggable="false"
-                />
+                <img class="deck-photo"
+                     src="/images/MS1.jpeg"
+                     alt="MSEE Commencement photograph 1"
+                     data-slot="0"
+                     loading="lazy"
+                     draggable="false" />
 
-                <img
-                  class="deck-photo"
-                  src="/images/MS2.jpeg"
-                  alt="MS photograph 2"
-                  data-slot="1"
-                  aria-hidden="true"
-                  loading="lazy"
-                  draggable="false"
-                />
+                <img class="deck-photo"
+                     src="/images/MS2.jpeg"
+                     alt="MSEE Commencement photograph 2"
+                     data-slot="1"
+                     aria-hidden="true"
+                     loading="lazy"
+                     draggable="false" />
 
-                <img
-                  class="deck-photo"
-                  src="/images/MS3.jpeg"
-                  alt="MS photograph 3"
-                  data-slot="2"
-                  aria-hidden="true"
-                  loading="lazy"
-                  draggable="false"
-                />
+                <img class="deck-photo"
+                     src="/images/MS3.jpeg"
+                     alt="MSEE Commencement photograph 3"
+                     data-slot="2"
+                     aria-hidden="true"
+                     loading="lazy"
+                     draggable="false" />
 
-                <img
-                  class="deck-photo"
-                  src="/images/MS4.jpeg"
-                  alt="MS photograph 4"
-                  data-slot="-2"
-                  aria-hidden="true"
-                  loading="lazy"
-                  draggable="false"
-                />
+                <img class="deck-photo"
+                     src="/images/MS4.jpeg"
+                     alt="MSEE Commencement photograph 4"
+                     data-slot="-2"
+                     aria-hidden="true"
+                     loading="lazy"
+                     draggable="false" />
 
-                <img
-                  class="deck-photo"
-                  src="/images/MS5.jpeg"
-                  alt="MS photograph 5"
-                  data-slot="-1"
-                  aria-hidden="true"
-                  loading="lazy"
-                  draggable="false"
-                />
+                <img class="deck-photo"
+                     src="/images/MS5.jpeg"
+                     alt="MSEE Commencement photograph 5"
+                     data-slot="-1"
+                     aria-hidden="true"
+                     loading="lazy"
+                     draggable="false" />
 
                 <button
                   type="button"
                   class="photo-arrow photo-prev"
                   aria-label="Previous MS photograph"
                 >
-                  <i
-                    class="fas fa-chevron-left"
-                    aria-hidden="true"
-                  ></i>
+                  <i class="fas fa-chevron-left"
+                     aria-hidden="true"></i>
 
                   <span>PREV</span>
                 </button>
@@ -979,10 +1010,8 @@
                   class="photo-arrow photo-next"
                   aria-label="Next MS photograph"
                 >
-                  <i
-                    class="fas fa-chevron-right"
-                    aria-hidden="true"
-                  ></i>
+                  <i class="fas fa-chevron-right"
+                     aria-hidden="true"></i>
 
                   <span>NEXT</span>
                 </button>
@@ -995,74 +1024,60 @@
 
             </figure>
 
-            <!-- ITW 2026: FIVE-PHOTO DECK -->
+            <!-- ITW 2026 -->
 
-            <figure
-              class="photo-album"
-              id="itw-album"
-              aria-label="ITW 2026 photo collection"
-            >
+            <figure class="photo-album"
+                    id="itw-album"
+                    aria-label="ITW 2026 photo collection">
 
               <div class="photo-stage">
 
-                <img
-                  class="deck-photo"
-                  src="/images/ITW1.jpeg"
-                  alt="ITW 2026 photograph 1"
-                  data-slot="0"
-                  loading="lazy"
-                  draggable="false"
-                />
+                <img class="deck-photo"
+                     src="/images/ITW1.jpeg"
+                     alt="ITW 2026 photograph 1"
+                     data-slot="0"
+                     loading="lazy"
+                     draggable="false" />
 
-                <img
-                  class="deck-photo"
-                  src="/images/ITW2.jpeg"
-                  alt="ITW 2026 photograph 2"
-                  data-slot="1"
-                  aria-hidden="true"
-                  loading="lazy"
-                  draggable="false"
-                />
+                <img class="deck-photo"
+                     src="/images/ITW2.jpeg"
+                     alt="ITW 2026 photograph 2"
+                     data-slot="1"
+                     aria-hidden="true"
+                     loading="lazy"
+                     draggable="false" />
 
-                <img
-                  class="deck-photo"
-                  src="/images/ITW3.jpeg"
-                  alt="ITW 2026 photograph 3"
-                  data-slot="2"
-                  aria-hidden="true"
-                  loading="lazy"
-                  draggable="false"
-                />
+                <img class="deck-photo"
+                     src="/images/ITW3.jpeg"
+                     alt="ITW 2026 photograph 3"
+                     data-slot="2"
+                     aria-hidden="true"
+                     loading="lazy"
+                     draggable="false" />
 
-                <img
-                  class="deck-photo"
-                  src="/images/ITW4.jpeg"
-                  alt="ITW 2026 photograph 4"
-                  data-slot="-2"
-                  aria-hidden="true"
-                  loading="lazy"
-                  draggable="false"
-                />
+                <img class="deck-photo"
+                     src="/images/ITW4.jpeg"
+                     alt="ITW 2026 photograph 4"
+                     data-slot="-2"
+                     aria-hidden="true"
+                     loading="lazy"
+                     draggable="false" />
 
-                <img
-                  class="deck-photo"
-                  src="/images/ITW6.jpeg"
-                  alt="ITW 2026 photograph 6"
-                  data-slot="-1"
-                  aria-hidden="true"
-                  loading="lazy"
-                  draggable="false"
-                />
+                <img class="deck-photo"
+                     src="/images/ITW6.jpeg"
+                     alt="ITW 2026 photograph 6"
+                     data-slot="-1"
+                     aria-hidden="true"
+                     loading="lazy"
+                     draggable="false" />
 
                 <button
                   type="button"
                   class="photo-arrow photo-prev"
                   aria-label="Previous ITW photograph"
                 >
-                  <i
-                    class="fas fa-chevron-left"
-                    aria-hidden="true"
-                  ></i>
+                  <i class="fas fa-chevron-left"
+                     aria-hidden="true"></i>
 
                   <span>PREV</span>
                 </button>
@@ -1072,10 +1087,8 @@
                   class="photo-arrow photo-next"
                   aria-label="Next ITW photograph"
                 >
-                  <i
-                    class="fas fa-chevron-right"
-                    aria-hidden="true"
-                  ></i>
+                  <i class="fas fa-chevron-right"
+                     aria-hidden="true"></i>
 
                   <span>NEXT</span>
                 </button>
@@ -1087,6 +1100,12 @@
               </figcaption>
 
             </figure>
+
+          </div>
+
+          <!-- REMAINING PHOTOGRAPHS: MASONRY -->
+
+          <div class="gallery-grid">
 
             <!-- SPRING 2026 -->
 
@@ -1192,10 +1211,8 @@
 
             <span>
 
-              <i
-                class="fas fa-map-marker-alt"
-                aria-hidden="true"
-              ></i>
+              <i class="fas fa-map-marker-alt"
+                 aria-hidden="true"></i>
 
               Charlotte, North Carolina
 
@@ -1203,10 +1220,8 @@
 
             <span>
 
-              <i
-                class="fas fa-envelope"
-                aria-hidden="true"
-              ></i>
+              <i class="fas fa-envelope"
+                 aria-hidden="true"></i>
 
               <a href="mailto:ihasan@charlotte.edu">
                 ihasan@charlotte.edu
@@ -1216,10 +1231,8 @@
 
             <span>
 
-              <i
-                class="fas fa-graduation-cap"
-                aria-hidden="true"
-              ></i>
+              <i class="fas fa-graduation-cap"
+                 aria-hidden="true"></i>
 
               <a
                 href="https://scholar.google.com/citations?hl=en&amp;user=3bZp_OoAAAAJ"
@@ -1235,7 +1248,9 @@
 
         </section>
 
-        <div class="bottom-accent" aria-hidden="true"></div>
+        <div class="bottom-accent"
+             aria-hidden="true">
+        </div>
 
       </section>
 
@@ -1246,6 +1261,7 @@
   <!-- INDEPENDENT PHOTO DECK NAVIGATION -->
 
   <script>
+
     document.addEventListener("DOMContentLoaded", () => {
 
       function initializePhotoDeck(album) {
@@ -1269,7 +1285,7 @@
         let currentIndex = 0;
 
         /*
-          Five visible card positions:
+          Five card positions:
 
           -2 = far left
           -1 = near left
@@ -1277,7 +1293,7 @@
            1 = near right
            2 = far right
 
-          Each album has its own independent currentIndex.
+          Each album has independent navigation.
         */
 
         function updatePhotoDeck() {
@@ -1441,11 +1457,13 @@
       });
 
     });
+
   </script>
 
   <!-- CONSTELLATION ANIMATION -->
 
   <script>
+
     (() => {
 
       const canvas =
@@ -1517,7 +1535,8 @@
             Math.PI * 2
           );
 
-          context.fillStyle = "rgba(255,255,255,0.56)";
+          context.fillStyle =
+            "rgba(255,255,255,0.56)";
 
           context.fill();
 
@@ -1745,6 +1764,7 @@
       restartAnimation();
 
     })();
+
   </script>
 
 </body>
